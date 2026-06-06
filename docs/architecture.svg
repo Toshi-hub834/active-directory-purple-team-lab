@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="460" fill="#f7f9fc"/>
+
+  <!-- Title -->
+  <text x="480" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#1a2233">Active Directory Purple-Team Lab</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#5a6b7b">Isolated host-only network — VMnet2 · 10.0.0.0/24 (VMware Workstation Pro)</text>
+
+  <!-- Network bar -->
+  <rect x="60" y="370" width="840" height="40" rx="8" fill="#e3e9f0" stroke="#c2cedb"/>
+  <text x="480" y="395" text-anchor="middle" font-size="14" font-weight="600" fill="#41526a">Virtual LAN  ·  VMnet2 (host-only)  ·  10.0.0.0/24</text>
+
+  <!-- Connectors from boxes to network bar -->
+  <line x1="150" y1="320" x2="150" y2="370" stroke="#c2cedb" stroke-width="2"/>
+  <line x1="480" y1="320" x2="480" y2="370" stroke="#c2cedb" stroke-width="2"/>
+  <line x1="810" y1="320" x2="810" y2="370" stroke="#c2cedb" stroke-width="2"/>
+
+  <!-- Kali (attacker) -->
+  <rect x="40" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#d32f2f" stroke-width="2"/>
+  <rect x="40" y="150" width="220" height="34" rx="12" fill="#d32f2f"/>
+  <rect x="40" y="168" width="220" height="16" fill="#d32f2f"/>
+  <text x="150" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Kali Linux</text>
+  <text x="150" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#1a2233">Attacker</text>
+  <text x="150" y="238" text-anchor="middle" font-size="12" fill="#5a6b7b">10.0.0.50</text>
+  <text x="150" y="266" text-anchor="middle" font-size="11" fill="#5a6b7b">Impacket · Hashcat</text>
+  <text x="150" y="284" text-anchor="middle" font-size="11" fill="#5a6b7b">NetExec · BloodHound</text>
+
+  <!-- DC (target) -->
+  <rect x="370" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+  <rect x="370" y="150" width="220" height="34" rx="12" fill="#1565c0"/>
+  <rect x="370" y="168" width="220" height="16" fill="#1565c0"/>
+  <text x="480" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">DC01 — Windows Server 2022</text>
+  <text x="480" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#1a2233">Domain Controller — corp.lab</text>
+  <text x="480" y="238" text-anchor="middle" font-size="12" fill="#5a6b7b">10.0.0.10</text>
+  <text x="480" y="266" text-anchor="middle" font-size="11" fill="#5a6b7b">Seeded misconfigurations</text>
+  <text x="480" y="284" text-anchor="middle" font-size="11" fill="#5a6b7b">Wazuh agent + Sysmon</text>
+
+  <!-- SIEM -->
+  <rect x="700" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="700" y="150" width="220" height="34" rx="12" fill="#2e7d32"/>
+  <rect x="700" y="168" width="220" height="16" fill="#2e7d32"/>
+  <text x="810" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">SIEM — Ubuntu 22.04</text>
+  <text x="810" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#1a2233">Wazuh 4.14 (SIEM)</text>
+  <text x="810" y="238" text-anchor="middle" font-size="12" fill="#5a6b7b">10.0.0.20</text>
+  <text x="810" y="266" text-anchor="middle" font-size="11" fill="#5a6b7b">Indexer · Server · Dashboard</text>
+  <text x="810" y="284" text-anchor="middle" font-size="11" fill="#5a6b7b">Custom detection rules</text>
+
+  <!-- Attack arrow Kali -> DC -->
+  <defs>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d32f2f"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+  <line x1="260" y1="205" x2="368" y2="205" stroke="#d32f2f" stroke-width="2.5" marker-end="url(#redArrow)"/>
+  <text x="314" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d32f2f">attacks</text>
+
+  <!-- Log flow DC -> SIEM -->
+  <line x1="590" y1="205" x2="698" y2="205" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#greenArrow)"/>
+  <text x="644" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2e7d32">event logs</text>
+
+  <!-- Loop caption -->
+  <text x="480" y="120" text-anchor="middle" font-size="13" font-style="italic" fill="#41526a">Attack → Telemetry → Custom Detection → Alert</text>
+</svg>

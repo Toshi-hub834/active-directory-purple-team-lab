@@ -1,0 +1,16 @@
+<group name="windows,attack,kerberos,">
+       <rule id="100100" level="12">
+         <if_group>windows</if_group>
+         <field name="win.system.eventID">^4769$</field>
+         <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+         <description>Kerberoasting detected: RC4 service ticket (4769) requested for $(win.eventdata.serviceName)</description>
+         <mitre><id>T1558.003</id></mitre>
+       </rule>
+       <rule id="100101" level="12">
+         <if_group>windows</if_group>
+         <field name="win.system.eventID">^4768$</field>
+         <field name="win.eventdata.preAuthType">^0$</field>
+         <description>AS-REP Roasting detected: TGT (4768) for $(win.eventdata.targetUserName) with pre-auth disabled</description>
+         <mitre><id>T1558.004</id></mitre>
+       </rule>
+     </group>
