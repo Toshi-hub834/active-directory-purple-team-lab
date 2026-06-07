@@ -1,10 +1,10 @@
-# Active Directory Purple-Team Lab — Attack & Detection
+# Active Directory Purple-Team Lab Attack & Detection
 
 A self-built, isolated Active Directory lab where I deliberately introduced common misconfigurations, executed real attacks against them from Kali Linux, and engineered **custom SIEM detection rules** to catch each one.
 
 This project demonstrates the full purple-team loop:
 
-> **Attack → Host Telemetry → Custom Detection → Actionable Alert**
+> **Attack -> Host Telemetry -> Custom Detection -> Actionable Alert**
 
 ![Architecture diagram](docs/architecture.svg)
 
@@ -16,7 +16,7 @@ Build a realistic AD environment to:
 
 1. Practise core Active Directory attack techniques hands-on.
 2. Understand the **telemetry** each attack generates on a domain controller.
-3. Author **custom detection rules** that turn raw, noisy logs into high-fidelity alerts — the work a SOC / detection engineer actually does.
+3. Author **custom detection rules** that turn raw, noisy logs into high-fidelity alerts the work a SOC / detection engineer actually does.
 
 ---
 
@@ -28,7 +28,7 @@ Build a realistic AD environment to:
 | `SIEM` | Wazuh 4.14 (indexer + server + dashboard) | Ubuntu Server 22.04 LTS | `10.0.0.20` |
 | `kali` | Attacker | Kali Linux | `10.0.0.50` |
 
-**Network:** isolated host-only segment `10.0.0.0/24` — no internet exposure during attacks. Built on VMware Workstation Pro. Telemetry is shipped from the DC to Wazuh via the Wazuh agent, enriched with **Sysmon**.
+**Network:** isolated host-only segment `10.0.0.0/24` no internet exposure during attacks. Built on VMware Workstation Pro. Telemetry is shipped from the DC to Wazuh via the Wazuh agent, enriched with **Sysmon**.
 
 ---
 
@@ -80,13 +80,13 @@ hashcat -m 13100 kerb.hash /usr/share/wordlists/rockyou.txt
 
 ![Hashcat cracking the Kerberoast hash](screenshots/03-hashcat-crack.png)
 
-*`svc-sql`'s password recovered in seconds — full compromise of the service account from attack to plaintext.*
+*`svc-sql`'s password recovered in seconds full compromise of the service account from attack to plaintext.*
 
 ---
 
 ## Detection Engineering
 
-By default, Wazuh logs Kerberos events (4768 / 4769) at **level 0** — they're far too common to alert on. The skill is isolating the *attack signature* within the noise:
+By default, Wazuh logs Kerberos events (4768 / 4769) at **level 0** they're far too common to alert on. The skill is isolating the *attack signature* within the noise:
 
 - **AS-REP Roasting** requests a TGT (4768) with **pre-auth type `0`**.
 - **Kerberoasting** requests a service ticket (4769) with **RC4 encryption (`0x17`)** so the ticket can be cracked offline.
@@ -117,7 +117,7 @@ After reloading the manager and re-running the attacks, both fired as **level-12
 
 ![Custom Wazuh alerts firing](screenshots/04-wazuh-alerts.png)
 
-*Filtered to the two custom rules — the noise is gone and only the named detections remain.*
+*Filtered to the two custom rules the noise is gone and only the named detections remain.*
 
 ---
 
